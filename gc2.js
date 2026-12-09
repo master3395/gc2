@@ -344,7 +344,21 @@
       generator = ngens[_j];
       $("#generators").append("<div class='generator' id='" + generator.name + "'></div>");
       $("#" + generator.name).append('<div class="generator-info"></div>');
-      $("#" + generator.name).css("background-image", "url('img/" + generator.name + ".png')");
+      var generator_images = {
+        daycare: "reserve.png",
+        reserve: "reserve.png",
+        farm: "farm.png",
+        fountain: "fountain.png",
+        cave: "planet.png",
+        trench: "planet.png",
+        arceus: "arceus.png",
+        rngabuser: "rngabuser.png",
+        cloninglab: "great_goomy.png",
+        church: "fountain.png",
+        gcminer: "great_goomy.png",
+        photoncollider: "planet.png"
+      };
+      $("#" + generator.name).css({"background-image": "url(\'img/" + (generator_images[generator.name] || (generator.name + ".png")) + "\')", "background-size": "100% 100%", "background-position": "center", "background-repeat": "no-repeat"});
       $("#" + generator.name + " .generator-info").append("<span class='generator-count' id='" + generator.name + "_count'></span><br />			Next: <span class='generator-cost' id='" + generator.name + "_cost'>" + (reprnum(generator.base_cost, "en-US", "short")) + "</span>");
     }
     if ($(window).width() >= 1024) {
