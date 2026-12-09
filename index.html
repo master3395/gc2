@@ -71,28 +71,38 @@
 
 		<div id="genbar" class="nano"><div class="nano-content">
 
-			<div id="generators">
-
-				<div class="special-generator" id="cursor">
-					<img style="float: left;" src="img/cursor.png" />
-					<span style="font-size: 200%;" id="cursor_count">0</span> <span class="counter" id="cursor_counter">cursors</span><br />
-					<span style="font-size: 8pt;">Next: <span class="generator-cost" id="cursor_cost">20</span></span>
+			<section id="upgrade-shop" aria-label="Upgrade shop">
+				<div class="upgrade-shop-heading">
+					<div>
+						<h2>Upgrade Shop</h2>
+					<p>Unlock boosts to make every Goomy count.</p>
 				</div>
-
-				<div class="special-generator" id="youngster">
-					<img style="float: left;" src="img/youngster.png" />
-					<span style="font-size: 200%;" id="youngster_count">0</span> <span class="counter" id="youngster_counter">youngsters</span><br />
-					<span style="font-size: 8pt;">Next: <span class="generator-cost" id="youngster_cost">100</span></span>
+					<span class="upgrade-shop-tag">UPGRADES</span>
 				</div>
-
-				<hr />
-
+			<div class="upgrade-shop-tabs" role="tablist" aria-label="Upgrade shop categories">
+				<button type="button" class="upgrade-shop-tab active" id="generators-tab" role="tab" aria-selected="true" aria-controls="generators-panel" data-shop-tab="generators">Generators</button>
+				<button type="button" class="upgrade-shop-tab" id="boosts-tab" role="tab" aria-selected="false" aria-controls="boosts-panel" data-shop-tab="boosts">Boost Upgrades</button>
 			</div>
-
-			<hr />
-
-			<div id="items">
+			<div class="upgrade-shop-panel" id="generators-panel" role="tabpanel" aria-labelledby="generators-tab">
+			<div class="generator-shop-section">
+				<div id="generators">
+					<div class="special-generator" id="cursor">
+						<img src="img/cursor.png" alt="" />
+						<span class="special-generator-count" id="cursor_count">0</span> <span class="counter" id="cursor_counter">cursors</span>
+						<span class="special-generator-next">Next: <span class="generator-cost" id="cursor_cost">20</span></span>
+					</div>
+					<div class="special-generator" id="youngster">
+						<img src="img/youngster.png" alt="" />
+						<span class="special-generator-count" id="youngster_count">0</span> <span class="counter" id="youngster_counter">youngsters</span>
+						<span class="special-generator-next">Next: <span class="generator-cost" id="youngster_cost">100</span></span>
+					</div>
+				</div>
 			</div>
+			</div>
+			<div class="upgrade-shop-panel" id="boosts-panel" role="tabpanel" aria-labelledby="boosts-tab" hidden>
+				<div id="items" aria-live="polite"></div>
+			</div>
+			</section>
 
 		</div></div>
 

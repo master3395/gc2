@@ -330,6 +330,16 @@
   init_input = function() {
     var generator, _j, _k, _len1, _len2;
     $(".nano").nanoScroller();
+    $(document).off("click.upgradeShopTabs", ".upgrade-shop-tab").on("click.upgradeShopTabs", ".upgrade-shop-tab", function() {
+      var tab = $(this).attr("data-shop-tab");
+      $(".upgrade-shop-tab").removeClass("active").attr("aria-selected", "false");
+      $(this).addClass("active").attr("aria-selected", "true");
+      $(".upgrade-shop-panel").removeClass("active").hide().attr("hidden", true);
+      $("#" + tab + "-panel").addClass("active").show().removeAttr("hidden");
+      $(".nano").nanoScroller();
+    });
+    $(".upgrade-shop-panel").removeClass("active").hide().attr("hidden", true);
+    $("#generators-panel").addClass("active").show().removeAttr("hidden");
     for (_j = 0, _len1 = ngens.length; _j < _len1; _j++) {
       generator = ngens[_j];
       $("#generators").append("<div class='generator' id='" + generator.name + "'></div>");
@@ -602,9 +612,16 @@
       item = itemlist[_k];
       if (item.locked && item.unlock_condition()) {
         item.locked = false;
-        $("#items").append("				<div class='item' id='" + item.name + "'>					" + item.name + "				</div>			");
+      }
+      if (item.locked) {
+        if (!$("#" + item.name).length) {
+          $("#items").append("<div class='item upgrade-row upgrade-locked' id='" + item.name + "' aria-disabled='true'><img class='upgrade-row-image' src='img/" + (item.name.indexOf("gcm") === 0 ? "great_goomy.png" : item.name === "click1" ? "cursor.png" : "youngster.png") + "' alt='' /><div class='upgrade-row-info'><span class='upgrade-card-name'>" + langs[lang]["" + item.name + "_name"] + "</span><span class='upgrade-card-description'>" + langs[lang]["" + item.name + "_description"] + "</span></div><div class='upgrade-row-action'><span class='upgrade-card-cost'>" + reprnum(Math.floor(item.cost), "short") + " <small>GOOMIES</small></span><span class='upgrade-buy-label'>LOCKED</span></div></div>");
+        }
+      } else if (!$("#" + item.name).length || $("#" + item.name).hasClass("upgrade-locked")) {
+        $("#" + item.name).remove();
+        $("#items").append("<div class='item upgrade-row' id='" + item.name + "' role='button' tabindex='0' aria-label='Buy upgrade'><img class='upgrade-row-image' src='img/" + (item.name.indexOf("gcm") === 0 ? "great_goomy.png" : item.name === "click1" ? "cursor.png" : "youngster.png") + "' alt='' /><div class='upgrade-row-info'><span class='upgrade-card-name'>" + langs[lang]["" + item.name + "_name"] + "</span><span class='upgrade-card-description'>" + langs[lang]["" + item.name + "_description"] + "</span></div><div class='upgrade-row-action'><span class='upgrade-card-cost'>" + reprnum(Math.floor(item.cost), "short") + " <small>GOOMIES</small></span><span class='upgrade-buy-label'>BUY</span></div></div>");
         $("#tooltips").append("<div class='item-tooltip' id='" + item.name + "_tooltip'></div>");
-        $("#" + item.name + "_tooltip").append(("<p id='" + item.name + "_description'>") + langs[lang]["" + item.name + "_description"] + "</p>" + ("				<br />				Cost: <span class='tooltip-gps' id='" + item.name + "_tooltip_cost'></span> Goomies				<hr />") + ("<span id='" + item.name + "_flavourtext'>") + langs[lang]["" + item.name + "_caption"] + "</span>");
+        $("#" + item.name + "_tooltip").append(("<p id='" + item.name + "_description'>") + langs[lang]["" + item.name + "_description"] + "</p>" + ("<br />Cost: <span class='tooltip-gps' id='" + item.name + "_tooltip_cost'></span> Goomies<hr />") + ("<span id='" + item.name + "_flavourtext'>") + langs[lang]["" + item.name + "_caption"] + "</span>");
         $("#" + item.name + "_tooltip_cost").html(item.cost < 1e12 ? reprnum(Math.floor(item.cost)) : reprnum(Math.floor(item.cost), "long"));
         $("#" + item.name).qtip({
           content: {
@@ -620,12 +637,8 @@
             at: $(window).width() > 1024 ? "left center" : "top left",
             viewport: $(window)
           },
-          show: {
-            delay: 0
-          },
-          hide: {
-            delay: 100
-          }
+          show: { delay: 0 },
+          hide: { delay: 100 }
         });
         $("#" + item.name).click((function(name) {
           return function() {
@@ -634,6 +647,12 @@
             }
           };
         })(item.name));
+        $("#" + item.name).on("keydown", function(e) {
+          if (e.which === 13 || e.which === 32) {
+            e.preventDefault();
+            $(this).trigger("click");
+          }
+        });
       }
     }
     if (goomy.level === goomy.level_cap) {
