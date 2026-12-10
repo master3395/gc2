@@ -1112,7 +1112,7 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 	font-size: .78rem;
 	font-weight: 700;
 	white-space: normal;
-	overflow-wrap: anywhere;
+	overflow-wrap: break-word;
 }
 
 .upgrade-card-cost small {
@@ -1735,7 +1735,7 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 	font-size: 1.05rem;
 	font-variant-numeric: tabular-nums;
 	color: #f4f0ff;
-	overflow-wrap: anywhere;
+	overflow-wrap: break-word;
 }
 
 .stats-level-card {
