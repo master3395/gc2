@@ -49,11 +49,47 @@ init_input = ->
 		$("#great_goomy").css("top", "0%")
 
 	$("#export_save_button").click ->
-		a = export_save()
+		# Keep modal string identical to localStorage (custom b64), so Import can paste it back.
+		save_to_local_storage()
+		a = window.localStorage["gc2.savefile"]
+		$("#import_save").hide()
 		$("#export_save").show()
 		$("#export_save_string").val(a)
 		$("#export_qr_code")[0].getContext("2d").clearRect(0, 0, 200, 200)
 		$("#export_qr_code").qrcode({ text: a })
 
+	$("#import_save_button").click ->
+		$("#export_save").hide()
+		$("#import_save_error").hide().text("")
+		$("#import_save_string").val("")
+		$("#import_save").show()
+		$("#import_save_string").focus()
+
+	$("#import_save_confirm").click ->
+		raw = ("" + $("#import_save_string").val()).replace(/^\s+|\s+$/g, "")
+		if raw == ""
+			$("#import_save_error").text("Paste a save string first.").show()
+			return
+		try
+			b64 = null
+			sstr = null
+			if raw.indexOf("0.10||") == 0 or raw.indexOf("0.05||") == 0
+				sstr = raw
+				b64 = sstr_to_b64(sstr)
+			else
+				b64 = raw
+				sstr = b64_to_sstr(b64)
+			save_data = import_save(sstr)
+			if not save_data
+				throw "Unsupported or invalid save format."
+			window.localStorage["gc2.savefile"] = b64
+			window.location.reload()
+		catch err
+			msg = if err and err.message then err.message else ("" + err)
+			$("#import_save_error").text("Could not import save: " + msg).show()
+
 	$("#about_close").click -> $("#about").hide()
 	$("#export_close").click -> $("#export_save").hide()
+	$("#import_save_close").click ->
+		$("#import_save_error").hide().text("")
+		$("#import_save").hide()

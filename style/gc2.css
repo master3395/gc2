@@ -217,7 +217,7 @@ button:active { background-color: #323232; }
 	pointer-events: none;
 }
 
-#about, #export_save{
+#about, #export_save, #import_save{
 	position: absolute;
 	top: 50%;
 	left: 50%;
@@ -239,9 +239,27 @@ button:active { background-color: #323232; }
 	margin-left: 0.2em;
 }
 
-#export_save{
+#export_save, #import_save{
 	width: 420px;
 	margin-left: -210px;
+}
+
+#import_save_string{
+	display: block;
+	width: 100%;
+	margin-top: 0.5em;
+	box-sizing: border-box;
+	background: #111;
+	color: #fff;
+	border: 1px solid #666;
+	padding: 6px;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	resize: vertical;
+}
+
+#import_save_confirm, #import_save_close, #export_close, #export_save_button, #import_save_button{
+	margin: 0 4px;
 }
 
 #export_qr_code{
@@ -529,7 +547,7 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 	filter: brightness(1.15);
 }
 
-#about, #export_save {
+#about, #export_save, #import_save {
 	box-sizing: border-box;
 	max-width: calc(100vw - 24px);
 	max-height: calc(100vh - 24px);
@@ -623,7 +641,7 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 		padding: 6px;
 	}
 
-	#about, #export_save {
+	#about, #export_save, #import_save {
 		top: 12px;
 		left: 12px;
 		width: calc(100vw - 24px);
