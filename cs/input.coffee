@@ -144,6 +144,37 @@ init_input = ->
 			msg = if err and err.message then err.message else ("" + err)
 			$("#import_save_error").text("Could not import save: " + msg).show()
 
+	$("#reset_save_button").click ->
+		$("#export_save").hide()
+		$("#import_save").hide()
+		$("#reset_save").show()
+
+	$("#reset_save_close").click ->
+		$("#reset_save").hide()
+
+	$("#reset_save_confirm").click ->
+		# Hard wipe: clear save, restore first-visit runtime, then reload like Import.
+		try
+			basedata.reset_everything()
+		catch err
+			# Continue with storage clear even if runtime reset hits an edge case.
+		try
+			if window.localStorage and window.localStorage.removeItem
+				window.localStorage.removeItem("gc2.savefile")
+			else if window.localStorage
+				window.localStorage["gc2.savefile"] = ""
+		catch err
+			try
+				window.localStorage["gc2.savefile"] = ""
+			catch err2
+				# Storage may be unavailable; reload still restarts UI defaults.
+		try
+			# Persist an empty/fresh save so autosave cannot revive wiped progress.
+			save_to_local_storage()
+		catch err
+			# Ignore; removeItem already cleared the prior save.
+		window.location.reload()
+
 	$("#about_close").click -> $("#about").hide()
 	$("#export_close").click -> $("#export_save").hide()
 	$("#import_save_close").click ->

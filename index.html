@@ -7,7 +7,7 @@
 	<title class="lang_title">Goomy Clicker 2</title>
 	<link rel="icon" type="image/png" href="img/favicon.png" />
 
-	<link rel="stylesheet" href="style/gc2.css?v=1797275900" />
+	<link rel="stylesheet" href="style/gc2.css?v=1797277000" />
 	<link rel="stylesheet" href="style/nanoscroller.css" />
 	<link rel="stylesheet" href="style/jquery.qtip.css" />
 
@@ -23,7 +23,7 @@
 	<script src="lib/abcdef.js"></script>
 	<script src="lib/funcs.js"></script>
 	<!-- local game code -->
-	<script src="gc2.js?v=1797275900"></script>
+	<script src="gc2.js?v=1797277000"></script>
 	<!-- language packs -->
 	<script src="lang/langs.js"></script>
 	<script src="lang/en-US.js"></script>
@@ -162,6 +162,7 @@
 				<div class="stats-save-actions">
 					<button id="export_save_button" type="button">Export Save</button>
 					<button id="import_save_button" type="button">Import Save</button>
+					<button id="reset_save_button" type="button" class="stats-reset-button">Reset everything</button>
 				</div>
 			</section>
 		</div></div>
@@ -217,6 +218,18 @@
 		<p style="text-align: center;">
 			<button id="import_save_confirm" type="button">Load Save</button>
 			<button id="import_save_close" type="button">Cancel</button>
+		</p>
+	</div>
+
+	<div id="reset_save" role="dialog" aria-modal="true" aria-labelledby="reset_save_title">
+		<h2 id="reset_save_title">Reset everything?</h2>
+		<p class="reset-save-warning">
+			This permanently deletes your local progress (Goomies, generators, boosts, XP, play time, and more).
+			This cannot be undone unless you exported a save first.
+		</p>
+		<p class="export-save-actions reset-save-actions">
+			<button id="reset_save_close" type="button">Cancel</button>
+			<button id="reset_save_confirm" type="button" class="stats-reset-confirm">Confirm Reset</button>
 		</p>
 	</div>
 

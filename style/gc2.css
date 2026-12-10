@@ -217,7 +217,7 @@ button:active { background-color: #323232; }
 	pointer-events: none;
 }
 
-#about, #export_save, #import_save{
+#about, #export_save, #import_save, #reset_save{
 	position: absolute;
 	top: 50%;
 	left: 50%;
@@ -239,9 +239,16 @@ button:active { background-color: #323232; }
 	margin-left: 0.2em;
 }
 
-#export_save, #import_save{
+#export_save, #import_save, #reset_save{
 	width: 420px;
 	margin-left: -210px;
+}
+
+#reset_save{
+	height: auto;
+	min-height: 220px;
+	max-height: calc(100vh - 24px);
+	overflow: auto;
 }
 
 #import_save_string{
@@ -258,7 +265,8 @@ button:active { background-color: #323232; }
 	resize: vertical;
 }
 
-#import_save_confirm, #import_save_close, #export_close, #export_save_button, #import_save_button{
+#import_save_confirm, #import_save_close, #export_close, #export_save_button, #import_save_button,
+#reset_save_button, #reset_save_confirm, #reset_save_close{
 	margin: 0 4px;
 }
 
@@ -574,7 +582,7 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 	filter: brightness(1.15);
 }
 
-#about, #export_save, #import_save {
+#about, #export_save, #import_save, #reset_save {
 	box-sizing: border-box;
 	max-width: calc(100vw - 24px);
 	max-height: calc(100vh - 24px);
@@ -668,7 +676,7 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 		padding: 6px;
 	}
 
-	#about, #export_save, #import_save {
+	#about, #export_save, #import_save, #reset_save {
 		top: 12px;
 		left: 12px;
 		width: calc(100vw - 24px);
@@ -1807,6 +1815,41 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 	margin: 0;
 }
 
+.stats-reset-button,
+#reset_save_confirm.stats-reset-confirm {
+	border-color: #8a3030;
+	background: #3a1515;
+	color: #ffd0d0;
+}
+
+.stats-reset-button:hover,
+.stats-reset-button:focus,
+#reset_save_confirm.stats-reset-confirm:hover,
+#reset_save_confirm.stats-reset-confirm:focus {
+	border-color: #c05050;
+	background: #521c1c;
+	color: #fff;
+}
+
+.reset-save-warning {
+	margin: 0 0 18px;
+	line-height: 1.45;
+	color: #f0c8c8;
+}
+
+.reset-save-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	justify-content: center;
+}
+
+.reset-save-actions button {
+	flex: 1 1 140px;
+	min-height: 44px;
+	margin: 0;
+}
+
 /* Export / Import modal polish + Copy button */
 .export-save-label,
 .export-qr-label {
@@ -1868,7 +1911,9 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 
 .export-save-actions button,
 #import_save_confirm,
-#import_save_close {
+#import_save_close,
+#reset_save_confirm,
+#reset_save_close {
 	min-height: 44px;
 }
 
@@ -2075,6 +2120,7 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 
 	#export_save,
 	#import_save,
+	#reset_save,
 	#about {
 		top: 10px !important;
 		left: 10px !important;
