@@ -318,19 +318,32 @@ button.tooltip-buy-button{
 
 	#sidebar{
 		display: table-cell;
-		width: 612px;
+		width: 420px;
+		min-width: 360px;
+	}
+
+	#sidebar_container{
+		display: flex;
+		flex-direction: column;
+		height: 100%;
 	}
 
 	#statbar{
-		display: table-cell;
-		width: 300px;
-		height: 100%;
+		display: block;
+		width: 100%;
+		min-width: 0;
+		height: auto;
+		flex: 1 1 40%;
+		min-height: 220px;
 	}
 
 	#genbar{
-		display: table-cell;
-		width: 256px;
-		height: 100%;
+		display: block;
+		width: 100%;
+		min-width: 0;
+		height: auto;
+		flex: 1 1 60%;
+		min-height: 280px;
 	}
 
 	.special-generator{ width: 240px; }
@@ -516,11 +529,25 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 	max-width: min(300px, 80vw);
 }
 
-#sidebar, #sidebar_container, #genbar, #statbar {
-	min-width: 0;
+/* Do not allow #genbar to collapse to a few pixels (crushes Boost Upgrades text). */
+#sidebar {
+	min-width: 640px;
 }
 
-#statbar, #genbar {
+#sidebar_container {
+	min-width: 0;
+	table-layout: fixed;
+}
+
+#genbar {
+	min-width: 360px;
+	width: 420px;
+	overflow: hidden;
+}
+
+#statbar {
+	min-width: 240px;
+	width: 300px;
 	overflow: hidden;
 }
 
@@ -761,7 +788,8 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 	font-size: 1rem;
 	font-weight: 700;
 	line-height: 1.2;
-	overflow-wrap: anywhere;
+	overflow-wrap: break-word;
+	word-break: normal;
 }
 
 .upgrade-card-cost-label {
@@ -1839,6 +1867,69 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 }
 
 
+/* Prevent Boost Upgrades / shop rows from crushing into vertical character wraps */
+#upgrade-shop {
+	min-width: 0;
+	overflow: hidden;
+}
+
+#upgrade-shop .upgrade-shop-heading {
+	flex-wrap: wrap;
+	align-items: flex-start;
+}
+
+#upgrade-shop .upgrade-shop-heading h2 {
+	overflow-wrap: break-word;
+	word-break: normal;
+}
+
+#items {
+	display: flex !important;
+	flex-direction: column !important;
+	grid-template-columns: none !important;
+	gap: 8px;
+	min-width: 0;
+	width: 100%;
+}
+
+#items .item.upgrade-row {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap;
+	align-items: center;
+	width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+}
+
+#items .upgrade-row-image,
+#items .upgrade-row-icon {
+	flex: 0 0 54px;
+	width: 54px;
+	max-width: 54px;
+}
+
+.upgrade-row-info {
+	flex: 1 1 auto;
+	min-width: 120px;
+	max-width: 100%;
+}
+
+.upgrade-card-name,
+.upgrade-card-description {
+	overflow-wrap: break-word !important;
+	word-break: normal !important;
+	hyphens: manual;
+	white-space: normal;
+}
+
+.upgrade-row-action {
+	flex: 0 0 auto;
+	min-width: 72px;
+	max-width: 110px;
+}
+
+
 /* Mobile-first stacking + tap targets (overrides earlier 100vh panel heights) */
 @media (max-width: 1023px) {
 	#gamearea {
@@ -1859,6 +1950,7 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 	#sidebar {
 		display: block !important;
 		width: 100% !important;
+		min-width: 0 !important;
 		height: auto !important;
 		order: 2;
 	}
@@ -1876,9 +1968,11 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 		position: relative;
 		flex: none !important;
 		width: 100% !important;
+		min-width: 0 !important;
 		height: auto !important;
-		min-height: 280px;
+		min-height: 0;
 		max-height: none;
+		overflow: visible !important;
 	}
 
 	#genbar {
@@ -1905,6 +1999,20 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 		min-height: 44px;
 		font-size: .86rem;
 		padding: 10px 8px;
+	}
+
+	#items .item.upgrade-row {
+		flex-wrap: wrap;
+		min-height: 72px;
+	}
+
+	.upgrade-row-info {
+		min-width: min(100%, 160px);
+		flex: 1 1 160px;
+	}
+
+	.upgrade-row-action {
+		margin-left: auto;
 	}
 
 	#upgrade-shop #generators .special-generator,
