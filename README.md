@@ -5,7 +5,6 @@ A Cookie Clicker-style idle/clicker game parody starring Goomy.
 ## Play
 
 - Live: [https://games.newstargeted.com/gc2/](https://games.newstargeted.com/gc2/)
-- Test: [https://test.newstargeted.com/gc2/](https://test.newstargeted.com/gc2/)
 
 ## Screenshots
 
