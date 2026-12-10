@@ -78,6 +78,68 @@
       recalc();
       update_all_numbers();
       return regenerate_tooltips();
+    },
+    reset_everything: function() {
+      var err, generator, item, _i, _j, _len, _len1;
+      this.goomies = 0;
+      this.total_goomies = 0;
+      this.total_total_goomies = 0;
+      this.game_started = false;
+      this.play_time = 0;
+      this.total_play_time = 0;
+      this.clicks = 0;
+      this.total_clicks = 0;
+      this.gps = 0;
+      this.expps = 0;
+      this.gpc = 1;
+      this.sliggoo_gpsmult = 1.0;
+      this.raindance_mult = 1.0;
+      this.frenzy_clickmult = 1.0;
+      this.last_save_time = new Date();
+      goomy.exp = 0;
+      goomy.level = 1;
+      goomy.next_lv_exp = 100;
+      goomy.lv_total_exp = 0;
+      goomy.level_cap = 100;
+      sliggoo.exp = 0;
+      sliggoo.level = 0;
+      sliggoo.next_lv_exp = 25;
+      sliggoo.lv_total_exp = 0;
+      goodra.exp = 0;
+      goodra.level = 0;
+      goodra.next_lv_exp = 1000;
+      goodra.lv_total_exp = 0;
+      for (_i = 0, _len = generators.length; _i < _len; _i++) {
+        generator = generators[_i];
+        generator.count = 0;
+        generator.cost = generator.base_cost;
+        generator.level = 1;
+        generator.lvup_cost = generator.base_cost * 100;
+        generator.upgrades = [];
+      }
+      for (_j = 0, _len1 = items.length; _j < _len1; _j++) {
+        item = items[_j];
+        item.bought = false;
+        item.locked = true;
+      }
+      if (typeof shiny_goomy !== "undefined" && shiny_goomy) {
+        shiny_goomy.enabled = false;
+        shiny_goomy.appeared = false;
+        shiny_goomy.opacity = 0;
+        shiny_goomy.effect = "none";
+        shiny_goomy.time_left = 0;
+        shiny_goomy.cooldown_time = init_cooldown_time;
+        try {
+          $("#shiny_goomy").unbind().hide();
+          $("#shiny_goomy_rain_dance").hide();
+          $("#shiny_goomy_click_frenzy").hide();
+        } catch (_error) {
+          err = _error;
+        }
+      }
+      recalc();
+      update_all_numbers();
+      return regenerate_tooltips();
     }
   };
 
@@ -493,6 +555,42 @@
         msg = err && err.message ? err.message : ("" + err);
         return $("#import_save_error").text("Could not import save: " + msg).show();
       }
+    });
+    $("#reset_save_button").click(function() {
+      $("#export_save").hide();
+      $("#import_save").hide();
+      return $("#reset_save").show();
+    });
+    $("#reset_save_close").click(function() {
+      return $("#reset_save").hide();
+    });
+    $("#reset_save_confirm").click(function() {
+      var err, err2;
+      try {
+        basedata.reset_everything();
+      } catch (_error) {
+        err = _error;
+      }
+      try {
+        if (window.localStorage && window.localStorage.removeItem) {
+          window.localStorage.removeItem("gc2.savefile");
+        } else if (window.localStorage) {
+          window.localStorage["gc2.savefile"] = "";
+        }
+      } catch (_error) {
+        err = _error;
+        try {
+          window.localStorage["gc2.savefile"] = "";
+        } catch (_error1) {
+          err2 = _error1;
+        }
+      }
+      try {
+        save_to_local_storage();
+      } catch (_error) {
+        err = _error;
+      }
+      return window.location.reload();
     });
     $("#about_close").click(function() {
       return $("#about").hide();
