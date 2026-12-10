@@ -1,0 +1,4 @@
+# Local QA saves must never be committed
+Test/*.save.txt
+Test/*-temp.js
+Test/decode-user-save*.js

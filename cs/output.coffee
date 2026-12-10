@@ -36,6 +36,20 @@ update_all_numbers = ->
 		generators_owned += generator.count
 	$("#stats_generators_owned").html(reprnum(generators_owned, "long"))
 
+	upgrades_bought = 0
+	upgrades_unlocked = 0
+	upgrades_total = itemlist.length
+	for item in itemlist
+		if item.locked && item.unlock_condition()
+			item.locked = false
+		if !item.locked
+			upgrades_unlocked += 1
+		if item.bought
+			upgrades_bought += 1
+	$("#stats_upgrades_owned").html(upgrades_bought + " / " + upgrades_total)
+	$("#stats_upgrades_owned").attr("title", upgrades_bought + " bought of " + upgrades_total + " boost upgrades")
+	$("#stats_upgrades_unlocked_note").html(upgrades_unlocked + " unlocked")
+
 	for generator in generators
 		$("#" + generator.name + "_cost").html(reprnum(Math.floor(generator.cost), "short"))
 		if generator in ngens
