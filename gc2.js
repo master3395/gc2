@@ -391,12 +391,72 @@
       save_to_local_storage();
       a = window.localStorage["gc2.savefile"];
       $("#import_save").hide();
+      $("#export_copy_button").text("Copy").removeClass("copied");
       $("#export_save").show();
       $("#export_save_string").val(a);
       $("#export_qr_code")[0].getContext("2d").clearRect(0, 0, 200, 200);
       return $("#export_qr_code").qrcode({
         text: a
       });
+    });
+    $("#export_copy_button").click(function() {
+      var btn, fail_copy, field, show_copied, text;
+      field = $("#export_save_string")[0];
+      text = "" + $("#export_save_string").val();
+      btn = $("#export_copy_button");
+      show_copied = function() {
+        btn.text("Copied!");
+        btn.addClass("copied");
+        window.clearTimeout(btn.data("copyTimer"));
+        return btn.data("copyTimer", window.setTimeout(function() {
+          btn.text("Copy");
+          return btn.removeClass("copied");
+        }, 1600));
+      };
+      fail_copy = function() {
+        btn.text("Copy failed");
+        window.clearTimeout(btn.data("copyTimer"));
+        return btn.data("copyTimer", window.setTimeout(function() {
+          return btn.text("Copy");
+        }, 1600));
+      };
+      if (!text) {
+        fail_copy();
+        return;
+      }
+      if (window.navigator && window.navigator.clipboard && window.navigator.clipboard.writeText) {
+        window.navigator.clipboard.writeText(text).then(function() {
+          return show_copied();
+        })["catch"](function() {
+          try {
+            field.focus();
+            field.select();
+            if (field.setSelectionRange) {
+              field.setSelectionRange(0, text.length);
+            }
+            if (document.execCommand("copy")) {
+              return show_copied();
+            }
+            return fail_copy();
+          } catch (_error) {
+            return fail_copy();
+          }
+        });
+        return;
+      }
+      try {
+        field.focus();
+        field.select();
+        if (field.setSelectionRange) {
+          field.setSelectionRange(0, text.length);
+        }
+        if (document.execCommand("copy")) {
+          return show_copied();
+        }
+        return fail_copy();
+      } catch (_error) {
+        return fail_copy();
+      }
     });
     $("#import_save_button").click(function() {
       $("#export_save").hide();
@@ -603,7 +663,7 @@
   };
 
   update_numbers = function() {
-    var goomy_str;
+    var goomy_str, level_progress_value;
     goomy_str = basedata.goomies < 1e12 ? reprnum(Math.floor(basedata.goomies)) : reprnum(Math.floor(basedata.goomies), "long");
     $(".goomies").html(goomy_str);
     $("#stats_playtime").html(reprtime(basedata.play_time));
@@ -611,6 +671,10 @@
     $("#stats_total_goomies").html(reprnum(Math.floor(basedata.total_goomies), "long"));
     $("#stats_exp").html(reprnum(Math.floor(goomy.exp)));
     $("#stats_exp_to_next_level").html(reprnum(goomy.next_lv_exp + goomy.lv_total_exp - Math.floor(goomy.exp)));
+    $("#stats_clicks").html(reprnum(Math.floor(basedata.total_clicks), "long"));
+    level_progress_value = goomy.exp - goomy.lv_total_exp;
+    $("#level_progress").attr("value", level_progress_value);
+    $("#stats_level_progress").attr("value", level_progress_value);
     if (shiny_goomy.time_left > 0) {
       if (shiny_goomy.effect === "raindance") {
         $("#rain_dance_time_left").html(reprsecs(shiny_goomy.time_left));
@@ -618,17 +682,25 @@
         $("#click_frenzy_time_left").html(reprsecs(shiny_goomy.time_left));
       }
     }
-    return $("#level_progress").attr("value", goomy.exp - goomy.lv_total_exp);
   };
 
   update_all_numbers = function() {
-    var generator, gps_str, item, _j, _k, _len1, _len2;
+    var generator, generators_owned, gpc_str, gps_str, item, _j, _k, _len1, _len2;
     update_numbers();
     gps_str = basedata.gps < 1000000 ? basedata.gps.toLocaleString(lang, {
       minimumFractionDigits: 1
     }) : reprnum(Math.floor(basedata.gps), "medium");
     $(".gps").html(gps_str);
     $("#stats_gps").html(gps_str);
+    gpc_str = basedata.gpc < 1000000 ? basedata.gpc.toLocaleString(lang, {
+      maximumFractionDigits: 1
+    }) : reprnum(Math.floor(basedata.gpc), "medium");
+    $("#stats_gpc").html(gpc_str);
+    generators_owned = 0;
+    for (_j = 0, _len1 = generators.length; _j < _len1; _j++) {
+      generators_owned += generators[_j].count;
+    }
+    $("#stats_generators_owned").html(reprnum(generators_owned, "long"));
     for (_j = 0, _len1 = generators.length; _j < _len1; _j++) {
       generator = generators[_j];
       $("#" + generator.name + "_cost").html(reprnum(Math.floor(generator.cost), "short"));
@@ -717,7 +789,9 @@
       $("#stats_next_level_row").show();
     }
     $(".level").html(goomy.level);
+    $("#stats_level").html(goomy.level);
     $("#level_progress").attr("max", goomy.next_lv_exp);
+    $("#stats_level_progress").attr("max", goomy.next_lv_exp);
     return $("#stats_next_level").html(goomy.level + 1);
   };
 

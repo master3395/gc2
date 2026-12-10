@@ -2,12 +2,12 @@
 
 <head>
 	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-	<meta name="viewport" content="width=device-width" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 
 	<title class="lang_title">Goomy Clicker 2</title>
 	<link rel="icon" type="image/png" href="img/favicon.png" />
 
-	<link rel="stylesheet" href="style/gc2.css?v=1796861300" />
+	<link rel="stylesheet" href="style/gc2.css?v=1797275200" />
 	<link rel="stylesheet" href="style/nanoscroller.css" />
 	<link rel="stylesheet" href="style/jquery.qtip.css" />
 
@@ -23,7 +23,7 @@
 	<script src="lib/abcdef.js"></script>
 	<script src="lib/funcs.js"></script>
 	<!-- local game code -->
-	<script src="gc2.js?v=1796861300"></script>
+	<script src="gc2.js?v=1797275200"></script>
 	<!-- language packs -->
 	<script src="lang/langs.js"></script>
 	<script src="lang/en-US.js"></script>
@@ -107,57 +107,58 @@
 		</div></div>
 
 		<div id="statbar" class="nano"><div class="nano-content">
-			<h1 class="lang_stats_header" style="text-align: center;">Stats</h1>
-			<hr />
-			<table id="goomy_stats">
-				<tr><td class="lang_stats_play_time">Play Time</td><td style="text-align: right;"><b id="stats_playtime">00:00:00<small>.00</small></b></td></tr>
-				<tr id="shiny_goomy_rain_dance" style="display: none;">
-					<td><span class="lang_rain_dance_time_left">Rain Dance time left</span></td>
-					<td style="text-align: right;"><b id="rain_dance_time_left">00<small>.00</small></b></td>
-				</tr>
-				<tr id="shiny_goomy_click_frenzy" style="display: none;">
-					<td><span class="lang_click_frenzy_time_left">Click Frenzy time left</span></td>
-					<td style="text-align: right;"><b id="click_frenzy_time_left">00<small>.00</small></b></td>
-				</tr>
-
-				<tr style="height: 8px;"></tr>
-
-				<tr><td class="lang_stats_goomies">Goomies</td><td style="text-align: right;"><b id="stats_goomies">0</b></td></tr>
-				<tr><td class="lang_stats_total_goomies">Total Goomies</td><td style="text-align: right;"><b id="stats_total_goomies">0</b></td></tr>
-
-				<tr style="height: 8px;"></tr>
-
-				<tr><td class="lang_stats_exp">Experience points</td><td style="text-align: right;"><b id="stats_exp">0</b></td></tr>
-				<tr id="stats_next_level_row">
-					<td>
-						<span class="lang_stats_exp_to_next_level_pre">To level </span><span id="stats_next_level">1</span><span class="lang_stats_exp_to_next_level_post"></span>
-					</td>
-					<td style="text-align: right;">
-						<b id="stats_exp_to_next_level">100</b>
-					</td>
-				</tr>
-			</table>
-			<hr />
-			<!--
-				<p>
-					Your swath of Goomies, if laid out end to end, would <b>go one-fifth of the way to the Earth's core</b>.
-				</p>
-				<p>
-					Your swath of Goomies could <b>cover the entirety of Vatican City</b>.
-				</p>
-				<p>
-					Your swath of Goomies would weigh as much as <b>the amount of trash produced in New York City in 1.1 days</b>.
-				</p>
-				<p>
-					The caloric energy of your swath of Goomies could <b>heat an average American household for a month</b>.
-				</p>
-				<p>
-					If each Goomy in your swath were sold for <b>one dollar</b>, you could buy <b>a Lamborghini Veneno Roadster</b>.
-				</p>
-			-->
-			<hr />
-			<button id="export_save_button" type="button">Export Save</button>
-			<button id="import_save_button" type="button">Import Save</button>
+			<section id="stats-overview" aria-label="Statistics overview">
+				<div class="stats-overview-heading">
+					<h1 class="lang_stats_header">Stats</h1>
+					<span class="stats-overview-tag">OVERVIEW</span>
+				</div>
+				<div class="stats-summary-grid" role="list">
+					<div class="stats-summary-card" role="listitem">
+						<span class="stats-summary-label">Goomies / sec</span>
+						<strong class="stats-summary-value" id="stats_gps">0.0</strong>
+					</div>
+					<div class="stats-summary-card" role="listitem">
+						<span class="stats-summary-label">Per click</span>
+						<strong class="stats-summary-value" id="stats_gpc">1</strong>
+					</div>
+					<div class="stats-summary-card" role="listitem">
+						<span class="stats-summary-label">Total clicks</span>
+						<strong class="stats-summary-value" id="stats_clicks">0</strong>
+					</div>
+					<div class="stats-summary-card" role="listitem">
+						<span class="stats-summary-label">Generators</span>
+						<strong class="stats-summary-value" id="stats_generators_owned">0</strong>
+					</div>
+				</div>
+				<div class="stats-level-card">
+					<div class="stats-level-row">
+						<span>Level <strong id="stats_level">1</strong></span>
+						<span id="stats_next_level_row"><span class="lang_stats_exp_to_next_level_pre">To level </span><span id="stats_next_level">2</span><span class="lang_stats_exp_to_next_level_post"></span>: <strong id="stats_exp_to_next_level">100</strong> XP</span>
+					</div>
+					<progress id="stats_level_progress" max="100" value="0" aria-label="Level progress"></progress>
+					<div class="stats-level-meta">
+						<span class="lang_stats_exp">Experience points</span>
+						<strong id="stats_exp">0</strong>
+					</div>
+				</div>
+				<table id="goomy_stats">
+					<tr><td class="lang_stats_play_time">Play Time</td><td style="text-align: right;"><b id="stats_playtime">00:00:00<small>.00</small></b></td></tr>
+					<tr id="shiny_goomy_rain_dance" style="display: none;">
+						<td><span class="lang_rain_dance_time_left">Rain Dance time left</span></td>
+						<td style="text-align: right;"><b id="rain_dance_time_left">00<small>.00</small></b></td>
+					</tr>
+					<tr id="shiny_goomy_click_frenzy" style="display: none;">
+						<td><span class="lang_click_frenzy_time_left">Click Frenzy time left</span></td>
+						<td style="text-align: right;"><b id="click_frenzy_time_left">00<small>.00</small></b></td>
+					</tr>
+					<tr><td class="lang_stats_goomies">Goomies</td><td style="text-align: right;"><b id="stats_goomies">0</b></td></tr>
+					<tr><td class="lang_stats_total_goomies">Total Goomies</td><td style="text-align: right;"><b id="stats_total_goomies">0</b></td></tr>
+				</table>
+				<div class="stats-save-actions">
+					<button id="export_save_button" type="button">Export Save</button>
+					<button id="import_save_button" type="button">Import Save</button>
+				</div>
+			</section>
 		</div></div>
 
 		</div></div>
@@ -187,13 +188,16 @@
 
 	<div id="export_save">
 		<h2>Export Save</h2>
-		<p>
-			Exported save string: <input type="text" readonly="readonly" id="export_save_string" />
-		</p>
-		<p style="margin-top: 1em;">
-			QR code for mobile: <canvas id="export_qr_code" width="200" height="200" />
-		</p>
-		<p style="text-align: center;">
+		<p class="export-save-label">Exported save string:</p>
+		<div class="export-save-row">
+			<input type="text" readonly="readonly" id="export_save_string" aria-label="Exported save string" />
+			<button id="export_copy_button" type="button">Copy</button>
+		</div>
+		<p class="export-qr-label">QR code for mobile:</p>
+		<div class="export-qr-wrap">
+			<canvas id="export_qr_code" width="200" height="200"></canvas>
+		</div>
+		<p class="export-save-actions">
 			<button id="export_close" type="button">Close</button>
 		</p>
 	</div>

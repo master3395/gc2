@@ -318,19 +318,32 @@ button.tooltip-buy-button{
 
 	#sidebar{
 		display: table-cell;
-		width: 612px;
+		width: 420px;
+		min-width: 360px;
+	}
+
+	#sidebar_container{
+		display: flex;
+		flex-direction: column;
+		height: 100%;
 	}
 
 	#statbar{
-		display: table-cell;
-		width: 300px;
-		height: 100%;
+		display: block;
+		width: 100%;
+		min-width: 0;
+		height: auto;
+		flex: 1 1 40%;
+		min-height: 220px;
 	}
 
 	#genbar{
-		display: table-cell;
-		width: 256px;
-		height: 100%;
+		display: block;
+		width: 100%;
+		min-width: 0;
+		height: auto;
+		flex: 1 1 60%;
+		min-height: 280px;
 	}
 
 	.special-generator{ width: 240px; }
@@ -516,11 +529,25 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 	max-width: min(300px, 80vw);
 }
 
-#sidebar, #sidebar_container, #genbar, #statbar {
-	min-width: 0;
+/* Do not allow #genbar to collapse to a few pixels (crushes Boost Upgrades text). */
+#sidebar {
+	min-width: 640px;
 }
 
-#statbar, #genbar {
+#sidebar_container {
+	min-width: 0;
+	table-layout: fixed;
+}
+
+#genbar {
+	min-width: 360px;
+	width: 420px;
+	overflow: hidden;
+}
+
+#statbar {
+	min-width: 240px;
+	width: 300px;
 	overflow: hidden;
 }
 
@@ -761,7 +788,8 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 	font-size: 1rem;
 	font-weight: 700;
 	line-height: 1.2;
-	overflow-wrap: anywhere;
+	overflow-wrap: break-word;
+	word-break: normal;
 }
 
 .upgrade-card-cost-label {
@@ -1084,7 +1112,7 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 	font-size: .78rem;
 	font-weight: 700;
 	white-space: normal;
-	overflow-wrap: anywhere;
+	overflow-wrap: break-word;
 }
 
 .upgrade-card-cost small {
@@ -1634,4 +1662,455 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 }
 #upgrade-shop .upgrade-shop-panel.active {
   display: block !important;
+}
+
+
+/* Stats overview card */
+#stats-overview {
+	margin: 10px 6px 18px;
+	padding: 14px 14px 16px;
+	border: 1px solid #343044;
+	border-radius: 16px;
+	background: linear-gradient(155deg, #1d1a26 0%, #15131c 58%, #121212 100%);
+	box-shadow: 0 12px 28px rgba(0, 0, 0, .28);
+}
+
+.stats-overview-heading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	margin-bottom: 12px;
+	padding-bottom: 10px;
+	border-bottom: 1px solid rgba(196, 171, 255, .14);
+}
+
+.stats-overview-heading h1 {
+	margin: 0;
+	font-size: 1.35rem;
+	font-weight: 700;
+	letter-spacing: .02em;
+	color: #f3edff;
+	text-align: left;
+}
+
+.stats-overview-tag {
+	padding: 6px 9px;
+	border: 1px solid rgba(196, 171, 255, .28);
+	border-radius: 999px;
+	background: rgba(159, 112, 255, .12);
+	font-size: .65rem;
+	font-weight: 700;
+	letter-spacing: .12em;
+	color: #d7c2ff;
+	white-space: nowrap;
+}
+
+.stats-summary-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+	margin-bottom: 12px;
+}
+
+.stats-summary-card {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+	padding: 10px 11px;
+	border: 1px solid #2f2a3a;
+	border-radius: 10px;
+	background: rgba(0, 0, 0, .28);
+}
+
+.stats-summary-label {
+	font-size: .72rem;
+	letter-spacing: .04em;
+	text-transform: uppercase;
+	color: #9d95ad;
+}
+
+.stats-summary-value {
+	font-size: 1.05rem;
+	font-variant-numeric: tabular-nums;
+	color: #f4f0ff;
+	overflow-wrap: break-word;
+}
+
+.stats-level-card {
+	margin-bottom: 12px;
+	padding: 11px 12px;
+	border: 1px solid #2f2a3a;
+	border-radius: 10px;
+	background: rgba(20, 16, 28, .72);
+}
+
+.stats-level-row {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 8px;
+	font-size: .92rem;
+}
+
+.stats-level-row strong,
+.stats-level-meta strong {
+	font-variant-numeric: tabular-nums;
+	color: #efe8ff;
+}
+
+#stats_level_progress {
+	display: block;
+	width: 100%;
+	height: 10px;
+	margin: 0 0 8px;
+	border: 1px solid #404040;
+	background-color: #0a0a0a;
+	color: #9b59d6;
+}
+
+.stats-level-meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	font-size: .86rem;
+	color: #b7b0c5;
+}
+
+#stats-overview #goomy_stats {
+	margin: 0 0 12px;
+}
+
+#stats-overview #goomy_stats td {
+	padding: 7px 2px;
+	border-bottom: 1px solid #292929;
+}
+
+.stats-save-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.stats-save-actions button {
+	flex: 1 1 140px;
+	min-height: 44px;
+	margin: 0;
+}
+
+/* Export / Import modal polish + Copy button */
+.export-save-label,
+.export-qr-label {
+	margin: 0 0 8px;
+}
+
+.export-save-row {
+	display: flex;
+	align-items: stretch;
+	gap: 8px;
+	margin-bottom: 14px;
+}
+
+#export_save_string {
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 44px;
+	box-sizing: border-box;
+	padding: 8px 10px;
+	border: 1px solid #666;
+	border-radius: 6px;
+	background: #111;
+	color: #fff;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	-moz-user-select: text;
+	-webkit-user-select: text;
+	user-select: text;
+}
+
+#export_copy_button {
+	flex: 0 0 auto;
+	min-width: 88px;
+	min-height: 44px;
+	margin: 0;
+	padding: 8px 14px;
+}
+
+#export_copy_button.copied {
+	border-color: #5a9a5a;
+	background: #1a3320;
+	color: #c8f0c8;
+}
+
+.export-qr-wrap {
+	display: flex;
+	justify-content: center;
+	margin: 0 0 12px;
+}
+
+#export_qr_code {
+	margin-left: 0;
+}
+
+.export-save-actions {
+	text-align: center;
+	margin: 0;
+}
+
+.export-save-actions button,
+#import_save_confirm,
+#import_save_close {
+	min-height: 44px;
+}
+
+
+/* Prevent Boost Upgrades / shop rows from crushing into vertical character wraps */
+#upgrade-shop {
+	min-width: 0;
+	overflow: hidden;
+}
+
+#upgrade-shop .upgrade-shop-heading {
+	flex-wrap: wrap;
+	align-items: flex-start;
+}
+
+#upgrade-shop .upgrade-shop-heading h2 {
+	overflow-wrap: break-word;
+	word-break: normal;
+}
+
+#items {
+	display: flex !important;
+	flex-direction: column !important;
+	grid-template-columns: none !important;
+	gap: 8px;
+	min-width: 0;
+	width: 100%;
+}
+
+#items .item.upgrade-row {
+	display: flex !important;
+	flex-direction: row !important;
+	flex-wrap: nowrap;
+	align-items: center;
+	width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+}
+
+#items .upgrade-row-image,
+#items .upgrade-row-icon {
+	flex: 0 0 54px;
+	width: 54px;
+	max-width: 54px;
+}
+
+.upgrade-row-info {
+	flex: 1 1 auto;
+	min-width: 120px;
+	max-width: 100%;
+}
+
+.upgrade-card-name,
+.upgrade-card-description {
+	overflow-wrap: break-word !important;
+	word-break: normal !important;
+	hyphens: manual;
+	white-space: normal;
+}
+
+.upgrade-row-action {
+	flex: 0 0 auto;
+	min-width: 72px;
+	max-width: 110px;
+}
+
+
+/* Mobile-first stacking + tap targets (overrides earlier 100vh panel heights) */
+@media (max-width: 1023px) {
+	#gamearea {
+		display: flex !important;
+		flex-direction: column;
+		height: auto !important;
+		min-height: 100%;
+	}
+
+	#centre {
+		display: block !important;
+		width: 100%;
+		height: auto !important;
+		padding: 16px 12px;
+		order: 1;
+	}
+
+	#sidebar {
+		display: block !important;
+		width: 100% !important;
+		min-width: 0 !important;
+		height: auto !important;
+		order: 2;
+	}
+
+	#sidebar_container {
+		display: flex !important;
+		flex-direction: column;
+		width: 100%;
+		height: auto !important;
+	}
+
+	#genbar,
+	#statbar {
+		display: block !important;
+		position: relative;
+		flex: none !important;
+		width: 100% !important;
+		min-width: 0 !important;
+		height: auto !important;
+		min-height: 0;
+		max-height: none;
+		overflow: visible !important;
+	}
+
+	#genbar {
+		order: 1;
+	}
+
+	#statbar {
+		order: 2;
+	}
+
+	#genbar > .nano-content,
+	#statbar > .nano-content {
+		position: static !important;
+		overflow: visible !important;
+		padding: 12px;
+	}
+
+	#upgrade-shop {
+		margin: 8px 4px 16px;
+		padding: 14px;
+	}
+
+	#upgrade-shop .upgrade-shop-tab {
+		min-height: 44px;
+		font-size: .86rem;
+		padding: 10px 8px;
+	}
+
+	#items .item.upgrade-row {
+		flex-wrap: wrap;
+		min-height: 72px;
+	}
+
+	.upgrade-row-info {
+		min-width: min(100%, 160px);
+		flex: 1 1 160px;
+	}
+
+	.upgrade-row-action {
+		margin-left: auto;
+	}
+
+	#upgrade-shop #generators .special-generator,
+	#upgrade-shop #generators .generator,
+	.special-generator,
+	.generator,
+	.item {
+		min-height: 44px;
+	}
+
+	#goomy_container {
+		touch-action: manipulation;
+	}
+}
+
+@media (max-width: 720px) {
+	#centre {
+		padding: 10px 8px 14px;
+	}
+
+	#mobpane {
+		display: block;
+		width: 100%;
+		max-width: 420px;
+		margin: 8px auto 12px;
+	}
+
+	#goomy_container {
+		width: min(280px, 72vw);
+		height: auto;
+		aspect-ratio: 300 / 430;
+	}
+
+	#great_goomy {
+		width: 100%;
+		height: auto;
+	}
+
+	#genbar,
+	#statbar {
+		min-height: 0;
+		max-height: none !important;
+		height: auto !important;
+	}
+
+	.stats-summary-grid {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.stats-level-row {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+
+	#export_save,
+	#import_save,
+	#about {
+		top: 10px !important;
+		left: 10px !important;
+		right: 10px;
+		width: auto !important;
+		height: auto !important;
+		max-height: calc(100vh - 20px);
+		margin: 0 !important;
+		padding: 16px;
+	}
+
+	.export-save-row {
+		flex-direction: column;
+	}
+
+	#export_copy_button {
+		width: 100%;
+	}
+
+	#upgrade-shop .upgrade-shop-heading {
+		flex-wrap: wrap;
+	}
+
+	#upgrade-shop #generators {
+		grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+	}
+}
+
+@media (max-width: 420px) {
+	.stats-summary-grid {
+		grid-template-columns: 1fr;
+	}
+
+	#upgrade-shop .upgrade-shop-tabs {
+		grid-template-columns: 1fr;
+	}
+
+	.stats-save-actions {
+		flex-direction: column;
+	}
+
+	.stats-save-actions button {
+		width: 100%;
+	}
 }
