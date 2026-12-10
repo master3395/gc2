@@ -6,7 +6,27 @@ init_input = ->
 	for generator in ngens
 		$("#generators").append("<div class='generator' id='#{generator.name}'></div>")
 		$("##{generator.name}").append('<div class="generator-info"></div>')
-		$("##{generator.name}").css("background-image", "url('img/#{generator.name}.png')")
+		# Missing PNGs map to existing art until dedicated assets ship.
+		generator_images =
+			daycare: "reserve.png"
+			reserve: "reserve.png"
+			farm: "farm.png"
+			fountain: "fountain.png"
+			cave: "planet.png"
+			trench: "planet.png"
+			arceus: "arceus.png"
+			rngabuser: "rngabuser.png"
+			cloninglab: "great_goomy.png"
+			church: "fountain.png"
+			gcminer: "great_goomy.png"
+			photoncollider: "planet.png"
+		img = generator_images[generator.name] or "#{generator.name}.png"
+		$("##{generator.name}").css({
+			"background-image": "url('img/#{img}')"
+			"background-size": "100% 100%"
+			"background-position": "center"
+			"background-repeat": "no-repeat"
+		})
 		$("##{generator.name} .generator-info").append("<span class='generator-count' id='#{generator.name}_count'></span><br />
 			Next: <span class='generator-cost' id='#{generator.name}_cost'>#{reprnum(generator.base_cost, "en-US", "short")}</span>")
 
