@@ -685,7 +685,7 @@
   };
 
   update_all_numbers = function() {
-    var generator, generators_owned, gpc_str, gps_str, item, _j, _k, _len1, _len2;
+    var generator, generators_owned, gpc_str, gps_str, item, upgrades_bought, upgrades_total, upgrades_unlocked, _j, _k, _len1, _len2;
     update_numbers();
     gps_str = basedata.gps < 1000000 ? basedata.gps.toLocaleString(lang, {
       minimumFractionDigits: 1
@@ -701,6 +701,24 @@
       generators_owned += generators[_j].count;
     }
     $("#stats_generators_owned").html(reprnum(generators_owned, "long"));
+    upgrades_bought = 0;
+    upgrades_unlocked = 0;
+    upgrades_total = itemlist.length;
+    for (_k = 0, _len2 = itemlist.length; _k < _len2; _k++) {
+      item = itemlist[_k];
+      if (item.locked && item.unlock_condition()) {
+        item.locked = false;
+      }
+      if (!item.locked) {
+        upgrades_unlocked += 1;
+      }
+      if (item.bought) {
+        upgrades_bought += 1;
+      }
+    }
+    $("#stats_upgrades_owned").html(upgrades_bought + " / " + upgrades_total);
+    $("#stats_upgrades_owned").attr("title", upgrades_bought + " bought of " + upgrades_total + " boost upgrades");
+    $("#stats_upgrades_unlocked_note").html(upgrades_unlocked + " unlocked");
     for (_j = 0, _len1 = generators.length; _j < _len1; _j++) {
       generator = generators[_j];
       $("#" + generator.name + "_cost").html(reprnum(Math.floor(generator.cost), "short"));
@@ -738,13 +756,12 @@
     }
     for (_k = 0, _len2 = itemlist.length; _k < _len2; _k++) {
       item = itemlist[_k];
-      if (item.locked && item.unlock_condition()) {
-        item.locked = false;
-      }
       if (item.locked) {
         if (!$("#" + item.name).length) {
           $("#items").append("<div class='item upgrade-row upgrade-locked' id='" + item.name + "' aria-disabled='true'><img class='upgrade-row-image' src='img/" + (item.name.indexOf("gcm") === 0 ? "great_goomy.png" : item.name === "click1" ? "cursor.png" : "youngster.png") + "' alt='' /><div class='upgrade-row-info'><span class='upgrade-card-name'>" + langs[lang]["" + item.name + "_name"] + "</span><span class='upgrade-card-description'>" + langs[lang]["" + item.name + "_description"] + "</span></div><div class='upgrade-row-action'><span class='upgrade-card-cost'>" + reprnum(Math.floor(item.cost), "short") + " <small>GOOMIES</small></span><span class='upgrade-buy-label'>LOCKED</span></div></div>");
         }
+      } else if (item.bought) {
+        $("#" + item.name).remove();
       } else if (!$("#" + item.name).length || $("#" + item.name).hasClass("upgrade-locked")) {
         $("#" + item.name).remove();
         $("#items").append("<div class='item upgrade-row' id='" + item.name + "' role='button' tabindex='0' aria-label='Buy upgrade'><img class='upgrade-row-image' src='img/" + (item.name.indexOf("gcm") === 0 ? "great_goomy.png" : item.name === "click1" ? "cursor.png" : "youngster.png") + "' alt='' /><div class='upgrade-row-info'><span class='upgrade-card-name'>" + langs[lang]["" + item.name + "_name"] + "</span><span class='upgrade-card-description'>" + langs[lang]["" + item.name + "_description"] + "</span></div><div class='upgrade-row-action'><span class='upgrade-card-cost'>" + reprnum(Math.floor(item.cost), "short") + " <small>GOOMIES</small></span><span class='upgrade-buy-label'>BUY</span></div></div>");
@@ -771,7 +788,8 @@
         $("#" + item.name).click((function(name) {
           return function() {
             if (items[name].buy()) {
-              return $("#" + name).hide();
+              $("#" + name).remove();
+              return update_all_numbers();
             }
           };
         })(item.name));

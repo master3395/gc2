@@ -1738,6 +1738,12 @@ button:focus-visible, a:focus-visible, #goomy_container:focus-visible {
 	overflow-wrap: break-word;
 }
 
+.stats-summary-note {
+	font-size: .68rem;
+	letter-spacing: .02em;
+	color: #8f879f;
+}
+
 .stats-level-card {
 	margin-bottom: 12px;
 	padding: 11px 12px;
