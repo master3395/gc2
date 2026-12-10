@@ -388,7 +388,9 @@
     });
     $("#export_save_button").click(function() {
       var a;
-      a = export_save();
+      save_to_local_storage();
+      a = window.localStorage["gc2.savefile"];
+      $("#import_save").hide();
       $("#export_save").show();
       $("#export_save_string").val(a);
       $("#export_qr_code")[0].getContext("2d").clearRect(0, 0, 200, 200);
@@ -396,11 +398,51 @@
         text: a
       });
     });
+    $("#import_save_button").click(function() {
+      $("#export_save").hide();
+      $("#import_save_error").hide().text("");
+      $("#import_save_string").val("");
+      $("#import_save").show();
+      return $("#import_save_string").focus();
+    });
+    $("#import_save_confirm").click(function() {
+      var b64, err, msg, raw, save_data, sstr;
+      raw = ("" + $("#import_save_string").val()).replace(/^\s+|\s+$/g, "");
+      if (raw === "") {
+        $("#import_save_error").text("Paste a save string first.").show();
+        return;
+      }
+      try {
+        b64 = null;
+        sstr = null;
+        if (raw.indexOf("0.10||") === 0 || raw.indexOf("0.05||") === 0) {
+          sstr = raw;
+          b64 = sstr_to_b64(sstr);
+        } else {
+          b64 = raw;
+          sstr = b64_to_sstr(b64);
+        }
+        save_data = import_save(sstr);
+        if (!save_data) {
+          throw "Unsupported or invalid save format.";
+        }
+        window.localStorage["gc2.savefile"] = b64;
+        return window.location.reload();
+      } catch (_error) {
+        err = _error;
+        msg = err && err.message ? err.message : ("" + err);
+        return $("#import_save_error").text("Could not import save: " + msg).show();
+      }
+    });
     $("#about_close").click(function() {
       return $("#about").hide();
     });
-    return $("#export_close").click(function() {
+    $("#export_close").click(function() {
       return $("#export_save").hide();
+    });
+    return $("#import_save_close").click(function() {
+      $("#import_save_error").hide().text("");
+      return $("#import_save").hide();
     });
   };
 
