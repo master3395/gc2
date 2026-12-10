@@ -9,14 +9,16 @@ update_numbers = ->
 	$("#stats_total_goomies").html(reprnum(Math.floor(basedata.total_goomies), "long"))
 	$("#stats_exp").html(reprnum(Math.floor(goomy.exp)))
 	$("#stats_exp_to_next_level").html(reprnum(goomy.next_lv_exp + goomy.lv_total_exp - Math.floor(goomy.exp)))
+	$("#stats_clicks").html(reprnum(Math.floor(basedata.total_clicks), "long"))
+	level_progress_value = goomy.exp - goomy.lv_total_exp
+	$("#level_progress").attr("value", level_progress_value)
+	$("#stats_level_progress").attr("value", level_progress_value)
 
 	if shiny_goomy.time_left > 0
 		if shiny_goomy.effect == "raindance"
 			$("#rain_dance_time_left").html(reprsecs(shiny_goomy.time_left))
 		else if shiny_goomy.effect == "clickmult"
 			$("#click_frenzy_time_left").html(reprsecs(shiny_goomy.time_left))
-
-	$("#level_progress").attr("value", goomy.exp - goomy.lv_total_exp)
 
 
 update_all_numbers = ->
@@ -26,6 +28,13 @@ update_all_numbers = ->
 	gps_str = if basedata.gps < 1000000 then basedata.gps.toLocaleString(lang, {minimumFractionDigits: 1}) else reprnum(Math.floor(basedata.gps), "medium")
 	$(".gps").html(gps_str)
 	$("#stats_gps").html(gps_str)
+	gpc_str = if basedata.gpc < 1000000 then basedata.gpc.toLocaleString(lang, {maximumFractionDigits: 1}) else reprnum(Math.floor(basedata.gpc), "medium")
+	$("#stats_gpc").html(gpc_str)
+
+	generators_owned = 0
+	for generator in generators
+		generators_owned += generator.count
+	$("#stats_generators_owned").html(reprnum(generators_owned, "long"))
 
 	for generator in generators
 		$("#" + generator.name + "_cost").html(reprnum(Math.floor(generator.cost), "short"))
@@ -104,7 +113,9 @@ update_all_numbers = ->
 	else
 		$("#stats_next_level_row").show()
 	$(".level").html(goomy.level)
+	$("#stats_level").html(goomy.level)
 	$("#level_progress").attr("max", goomy.next_lv_exp)
+	$("#stats_level_progress").attr("max", goomy.next_lv_exp)
 
 	$("#stats_next_level").html(goomy.level + 1)
 

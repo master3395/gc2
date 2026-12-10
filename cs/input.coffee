@@ -48,15 +48,71 @@ init_input = ->
 		$("#great_goomy").css("width", "100%")
 		$("#great_goomy").css("top", "0%")
 
+	copy_export_save_string = ->
+		field = $("#export_save_string")[0]
+		text = "" + $("#export_save_string").val()
+		btn = $("#export_copy_button")
+		show_copied = ->
+			btn.text("Copied!")
+			btn.addClass("copied")
+			window.clearTimeout(btn.data("copyTimer"))
+			btn.data("copyTimer", window.setTimeout(->
+				btn.text("Copy")
+				btn.removeClass("copied")
+			, 1600))
+		fail_copy = ->
+			btn.text("Copy failed")
+			window.clearTimeout(btn.data("copyTimer"))
+			btn.data("copyTimer", window.setTimeout(->
+				btn.text("Copy")
+			, 1600))
+		if !text
+			fail_copy()
+			return
+		done = false
+		if window.navigator && window.navigator.clipboard && window.navigator.clipboard.writeText
+			window.navigator.clipboard.writeText(text).then(->
+				show_copied()
+			).catch(->
+				# Fall through to legacy select+copy.
+				try
+					field.focus()
+					field.select()
+					field.setSelectionRange(0, text.length)
+					if document.execCommand("copy")
+						show_copied()
+					else
+						fail_copy()
+				catch err
+					fail_copy()
+			)
+			done = true
+		if !done
+			try
+				field.focus()
+				field.select()
+				if field.setSelectionRange
+					field.setSelectionRange(0, text.length)
+				if document.execCommand("copy")
+					show_copied()
+				else
+					fail_copy()
+			catch err
+				fail_copy()
+
 	$("#export_save_button").click ->
 		# Keep modal string identical to localStorage (custom b64), so Import can paste it back.
 		save_to_local_storage()
 		a = window.localStorage["gc2.savefile"]
 		$("#import_save").hide()
+		$("#export_copy_button").text("Copy").removeClass("copied")
 		$("#export_save").show()
 		$("#export_save_string").val(a)
 		$("#export_qr_code")[0].getContext("2d").clearRect(0, 0, 200, 200)
 		$("#export_qr_code").qrcode({ text: a })
+
+	$("#export_copy_button").click ->
+		copy_export_save_string()
 
 	$("#import_save_button").click ->
 		$("#export_save").hide()
